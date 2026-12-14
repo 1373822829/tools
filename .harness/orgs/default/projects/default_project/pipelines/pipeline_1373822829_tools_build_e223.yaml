@@ -1,0 +1,26 @@
+pipeline:
+  id: pipeline_1373822829_tools_build_e223
+  name: pipeline_1373822829_tools_build_e223
+  stages:
+    - name: Syntax Check
+      id: syntax_check
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Python Syntax
+          id: verify_python_syntax
+          run:
+            shell: bash
+            env:
+              CI: "true"
+            script: |-
+              python3 --version
+              python3 -m compileall -q "1.jmeter_swagger" "2.代码扫描_.netcore"
+  tags:
+    onboarding: "true"
